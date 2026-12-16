@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şarj&amp;Mola — Destek / Support</title>
+<style>
+  :root { --ink:#1f2937; --primary:#16a34a; --muted:#6b7280; --bg:#f6f8f6; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;
+  }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 22px 64px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .logo { width:44px; height:44px; border-radius:12px;
+    background:linear-gradient(180deg,#34D399,#15803D);
+    display:flex; align-items:center; justify-content:center; color:#FACC15; font-size:24px; }
+  h1 { font-size:24px; margin:0; }
+  .sub { color:var(--muted); font-size:14px; margin:2px 0 22px; }
+  .toggle { display:inline-flex; background:#fff; border:1px solid #0002; border-radius:30px;
+    padding:3px; margin:0 0 26px; }
+  .toggle button { border:0; background:transparent; padding:7px 18px; border-radius:30px;
+    font-weight:700; color:var(--muted); cursor:pointer; font-size:14px; }
+  .toggle button.active { background:var(--primary); color:#fff; }
+  h2 { font-size:18px; margin:28px 0 8px; }
+  p, li { color:#26332f; }
+  a { color:var(--primary); }
+  .card { background:#fff; border:1px solid #0001; border-radius:16px; padding:20px 22px; margin-top:14px; }
+  .mail { font-size:18px; font-weight:700; }
+  [data-lang] { display:none; }
+  [data-lang].show { display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">⚡</div>
+    <div>
+      <h1>Şarj&amp;Mola</h1>
+      <div class="sub" id="dateline">Destek</div>
+    </div>
+  </header>
+
+  <div class="toggle">
+    <button id="btn-tr" class="active" onclick="setLang('tr')">Türkçe</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+
+  <section data-lang="tr" class="show">
+    <div class="card">
+      <p style="margin-top:0">Soru, öneri ya da bir hata bildirmek için bize yazın:</p>
+      <p class="mail" style="margin-bottom:0"><a href="mailto:contact@troiagm.com">contact@troiagm.com</a></p>
+    </div>
+
+    <h2>Sık sorulanlar</h2>
+    <p><strong>Mola listesi neden boş?</strong> Uygulama, şarj istasyonlarına yürüme
+    mesafesindeki (en fazla 300 m) kafe ve restoranları gösterir. Çevrede böyle bir yer
+    yoksa liste boş kalır. Biraz ilerledikten sonra yenilemeyi deneyin.</p>
+    <p><strong>İstasyon bilgisi yanlış ya da eksik.</strong> İstasyon bilgileri
+    gönüllülerin güncellediği <a href="https://openchargemap.org">Open Charge Map</a>
+    veritabanından gelir. Yanlışı orada düzeltebilir ya da bize yazabilirsiniz.</p>
+    <p><strong>Konum izni vermeden kullanabilir miyim?</strong> Evet, ancak uygulama
+    bu durumda varsayılan bir şehir merkezini gösterir. Yakınınızdaki yerleri görmek
+    için konum izni gerekir.</p>
+    <p><strong>Dili nasıl değiştiririm?</strong> Üst çubuktaki <strong>EN / TR</strong>
+    düğmesiyle Türkçe ve İngilizce arasında geçebilirsiniz.</p>
+    <p><strong>Yol tarifi hangi uygulamada açılır?</strong> Android'de Google Haritalar'da.
+    iPhone'da Google Haritalar yüklüyse onda, değilse Apple Haritalar'da.</p>
+
+    <h2>Gizlilik</h2>
+    <p><a href="gizlilik-politikasi.html">Gizlilik politikası</a></p>
+  </section>
+
+  <section data-lang="en">
+    <div class="card">
+      <p style="margin-top:0">For questions, suggestions or to report a problem, write to us:</p>
+      <p class="mail" style="margin-bottom:0"><a href="mailto:contact@troiagm.com">contact@troiagm.com</a></p>
+    </div>
+
+    <h2>FAQ</h2>
+    <p><strong>Why is the break spots list empty?</strong> The app shows cafés and
+    restaurants within walking distance (up to 300 m) of charging stations. If there
+    are none around you, the list stays empty. Try refreshing after you move on a bit.</p>
+    <p><strong>Station information is wrong or missing.</strong> Station data comes from
+    <a href="https://openchargemap.org">Open Charge Map</a>, a database maintained by
+    volunteers. You can correct it there or write to us.</p>
+    <p><strong>Can I use the app without location permission?</strong> Yes, but the app
+    will then show a default city centre. Location permission is needed to see places
+    near you.</p>
+    <p><strong>How do I change the language?</strong> Use the <strong>EN / TR</strong>
+    button in the top bar to switch between Turkish and English.</p>
+    <p><strong>Which app opens for directions?</strong> Google Maps on Android. On iPhone,
+    Google Maps if it is installed, otherwise Apple Maps.</p>
+
+    <h2>Privacy</h2>
+    <p><a href="gizlilik-politikasi.html#en">Privacy policy</a></p>
+  </section>
+</div>
+
+<script>
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-lang]').forEach(function(s){
+      s.classList.toggle('show', s.getAttribute('data-lang') === l);
+    });
+    document.getElementById('btn-tr').classList.toggle('active', l==='tr');
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    document.getElementById('dateline').textContent = (l==='tr') ? 'Destek' : 'Support';
+  }
+  if ((navigator.language || '').toLowerCase().indexOf('tr') !== 0) setLang('en');
+</script>
+</body>
+</html>
